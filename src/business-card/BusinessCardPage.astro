@@ -3,7 +3,7 @@ import '@fontsource/outfit/400.css';
 import '@fontsource/outfit/500.css';
 import '@fontsource/outfit/600.css';
 import { Image } from 'astro:assets';
-import symbol from '../assets/brand/connectory-icon.png';
+import icon from '../assets/brand/connectory-icon.png';
 import Wordmark from '../components/Wordmark.astro';
 import { COMPANY_PROFILE } from '../data/company';
 import { PRODUCTS } from '../data/products';
@@ -16,7 +16,7 @@ import { renderQrSvg } from './qr';
 
 const PRINT_DPI = 300;
 const MM_PER_INCH = 25.4;
-const SYMBOL_HEIGHT_MM = 6;
+const ICON_HEIGHT_MM = 6;
 const PHOTO_WIDTH_MM = 17;
 const PHOTO_HEIGHT_MM = 21;
 const PRODUCT_LOGO_MM = 6;
@@ -42,8 +42,8 @@ const holders = await Promise.all(
     links: await Promise.all((holder.links ?? []).map(async (link) => ({ ...link, qr: await renderQrSvg(link.url) }))),
   })),
 );
-const symbolHeight = toPrintPixels(SYMBOL_HEIGHT_MM);
-const symbolWidth = Math.round((symbolHeight * symbol.width) / symbol.height);
+const iconHeight = toPrintPixels(ICON_HEIGHT_MM);
+const iconWidth = Math.round((iconHeight * icon.width) / icon.height);
 ---
 <!doctype html>
 <html lang="ja">
@@ -60,7 +60,7 @@ const symbolWidth = Math.round((symbolHeight * symbol.width) / symbol.height);
   <body>
     <main
       class="sheet"
-      style={`--symbol-height: ${SYMBOL_HEIGHT_MM}mm; --photo-width: ${PHOTO_WIDTH_MM}mm; --photo-height: ${PHOTO_HEIGHT_MM}mm; --product-logo: ${PRODUCT_LOGO_MM}mm; --avatar: ${AVATAR_MM}mm; --social-qr: ${SOCIAL_QR_MM}mm`}
+      style={`--icon-height: ${ICON_HEIGHT_MM}mm; --photo-width: ${PHOTO_WIDTH_MM}mm; --photo-height: ${PHOTO_HEIGHT_MM}mm; --product-logo: ${PRODUCT_LOGO_MM}mm; --avatar: ${AVATAR_MM}mm; --social-qr: ${SOCIAL_QR_MM}mm`}
     >
       {holders.map((holder) => (
         <>
@@ -68,7 +68,7 @@ const symbolWidth = Math.round((symbolHeight * symbol.width) / symbol.height);
             <div class="card front">
               <div class="identity">
                 <span class="logo">
-                  <Image src={symbol} alt="" width={symbolWidth} height={symbolHeight} />
+                  <Image src={icon} alt="" width={iconWidth} height={iconHeight} />
                   <Wordmark />
                 </span>
                 {companyName && <p class="company">{companyName}</p>}
@@ -271,7 +271,7 @@ const symbolWidth = Math.round((symbolHeight * symbol.width) / symbol.height);
 
   .logo img {
     width: auto;
-    height: var(--symbol-height);
+    height: var(--icon-height);
   }
 
   .company {
