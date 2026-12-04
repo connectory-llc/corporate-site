@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import symbol from '../assets/brand/connectory-symbol.png';
+import icon from '../assets/brand/connectory-icon.png';
 import Wordmark from './Wordmark.astro';
 
 interface Props {
@@ -8,18 +8,18 @@ interface Props {
 }
 
 const { tone = 'default' } = Astro.props;
-const SYMBOL_HEIGHT = 26;
+const ICON_HEIGHT = 26;
 const HIGH_DENSITY = 2;
-const symbolWidth = Math.round((SYMBOL_HEIGHT * symbol.width) / symbol.height);
+const iconWidth = Math.round((ICON_HEIGHT * icon.width) / icon.height);
 ---
 <span class="logo">
   <Image
-    src={symbol}
+    src={icon}
     alt=""
-    width={symbolWidth}
-    height={SYMBOL_HEIGHT}
-    widths={[symbolWidth, symbolWidth * HIGH_DENSITY]}
-    sizes={`${symbolWidth}px`}
+    width={iconWidth}
+    height={ICON_HEIGHT}
+    widths={[iconWidth, iconWidth * HIGH_DENSITY]}
+    sizes={`${iconWidth}px`}
     loading="eager"
   />
   <Wordmark tone={tone} />

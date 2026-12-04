@@ -1,10 +1,10 @@
 ---
 import { Image } from 'astro:assets';
-import symbol from '../../assets/brand/connectory-symbol.png';
+import icon from '../../assets/brand/connectory-icon.png';
 import { SITE_NAME } from '../../data/site';
 import SectionHeading from '../SectionHeading.astro';
 
-const SYMBOL_DISPLAY_WIDTH = 240;
+const ICON_DISPLAY_WIDTH = 240;
 const HIGH_DENSITY = 2;
 
 const ORIGINS = [
@@ -32,7 +32,7 @@ const STORY = [
   '作り手の喜びと、使い手の喜び。その両方を、技術とものづくりの力でつないでいきたい。CONNECTORY は、そんな想いから生まれた名前です。',
 ];
 
-const SYMBOL_MEANINGS = [
+const ICON_MEANINGS = [
   {
     term: '∞',
     title: 'つながりと可能性',
@@ -80,20 +80,20 @@ const SYMBOL_MEANINGS = [
       {STORY.map((paragraph) => <p>{paragraph}</p>)}
     </div>
 
-    <div class="symbol-card" data-reveal>
-      <div class="symbol-visual">
+    <div class="icon-card" data-reveal>
+      <div class="icon-visual">
         <Image
-          src={symbol}
+          src={icon}
           alt={`${SITE_NAME} のロゴのシンボル`}
-          widths={[SYMBOL_DISPLAY_WIDTH, SYMBOL_DISPLAY_WIDTH * HIGH_DENSITY, symbol.width]}
-          sizes={`(max-width: 800px) 40vw, ${SYMBOL_DISPLAY_WIDTH}px`}
-          class="symbol"
+          widths={[ICON_DISPLAY_WIDTH, ICON_DISPLAY_WIDTH * HIGH_DENSITY, icon.width]}
+          sizes={`(max-width: 800px) 40vw, ${ICON_DISPLAY_WIDTH}px`}
+          class="icon"
         />
       </div>
-      <div class="symbol-body">
-        <h3 class="symbol-title">ロゴに込めた意味</h3>
+      <div class="icon-body">
+        <h3 class="icon-title">ロゴに込めた意味</h3>
         <dl>
-          {SYMBOL_MEANINGS.map((meaning) => (
+          {ICON_MEANINGS.map((meaning) => (
             <div class="meaning-row">
               <dt>{meaning.term}</dt>
               <dd>
@@ -184,7 +184,7 @@ const SYMBOL_MEANINGS = [
     text-align: center;
   }
 
-  .symbol-card {
+  .icon-card {
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     align-items: center;
@@ -196,7 +196,7 @@ const SYMBOL_MEANINGS = [
     background: var(--color-surface);
   }
 
-  .symbol-visual {
+  .icon-visual {
     display: grid;
     place-items: center;
     aspect-ratio: 4 / 3;
@@ -207,11 +207,11 @@ const SYMBOL_MEANINGS = [
       var(--color-bg-soft);
   }
 
-  .symbol {
+  .icon {
     width: 60%;
   }
 
-  .symbol-title {
+  .icon-title {
     font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
   }
 
@@ -254,7 +254,7 @@ const SYMBOL_MEANINGS = [
 
   @media (max-width: 800px) {
     .origins,
-    .symbol-card {
+    .icon-card {
       grid-template-columns: 1fr;
     }
 
@@ -262,7 +262,7 @@ const SYMBOL_MEANINGS = [
       text-align: left;
     }
 
-    .symbol {
+    .icon {
       width: 44%;
     }
   }
