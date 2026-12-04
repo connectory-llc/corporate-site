@@ -1,11 +1,11 @@
 ---
 import { Image } from 'astro:assets';
-import symbol from '../../assets/brand/connectory-symbol.png';
+import icon from '../../assets/brand/connectory-icon.png';
 import { SITE_NAME } from '../../data/site';
 import ButtonLink from '../ButtonLink.astro';
 import Wordmark from '../Wordmark.astro';
 
-const SYMBOL_WIDTHS = [320, 480, 640, symbol.width];
+const ICON_WIDTHS = [320, 480, 640, icon.width];
 ---
 <section class="hero" aria-labelledby="hero-title">
   <div class="glow glow-blue" aria-hidden="true"></div>
@@ -34,13 +34,13 @@ const SYMBOL_WIDTHS = [320, 480, 640, symbol.width];
     <div class="visual">
       <div class="halo" aria-hidden="true"></div>
       <Image
-        src={symbol}
+        src={icon}
         alt={`${SITE_NAME} のロゴ`}
-        widths={SYMBOL_WIDTHS}
+        widths={ICON_WIDTHS}
         sizes="(max-width: 900px) 135px, 200px"
         loading="eager"
         fetchpriority="high"
-        class="symbol"
+        class="icon"
       />
       <span class="ring-label" aria-hidden="true"><Wordmark /></span>
     </div>
@@ -169,7 +169,7 @@ const SYMBOL_WIDTHS = [320, 480, 640, symbol.width];
     box-shadow: var(--shadow-lift);
   }
 
-  .symbol {
+  .icon {
     position: relative;
     width: 48%;
   }

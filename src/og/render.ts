@@ -13,7 +13,7 @@ const COLOR_TEXT = '#0F1B2D';
 const COLOR_SUB = '#4A5669';
 const COLOR_GLOW_BLUE = 'rgba(11, 95, 214, 0.12)';
 const COLOR_GLOW_TURQUOISE = 'rgba(24, 195, 203, 0.14)';
-const SYMBOL_HEIGHT = 190;
+const ICON_HEIGHT = 190;
 const WORDMARK_FONT_SIZE = 84;
 const WORDMARK_LETTER_SPACING = 12;
 const TAGLINE_FONT_SIZE = 28;
@@ -28,7 +28,7 @@ function box(style: Record<string, unknown>, children?: unknown) {
   return { type: 'div', props: { style: { display: 'flex', ...style }, children } };
 }
 
-function layout(symbolDataUrl: string, symbolWidth: number) {
+function layout(iconDataUrl: string, iconWidth: number) {
   return box(
     {
       width: '100%',
@@ -42,7 +42,7 @@ function layout(symbolDataUrl: string, symbolWidth: number) {
       backgroundImage: `radial-gradient(circle at 85% 10%, ${COLOR_GLOW_BLUE}, transparent 45%), radial-gradient(circle at 10% 95%, ${COLOR_GLOW_TURQUOISE}, transparent 45%)`,
     },
     [
-      { type: 'img', props: { src: symbolDataUrl, width: symbolWidth, height: SYMBOL_HEIGHT } },
+      { type: 'img', props: { src: iconDataUrl, width: iconWidth, height: ICON_HEIGHT } },
       box(
         {
           flexDirection: 'column',
@@ -65,16 +65,16 @@ function layout(symbolDataUrl: string, symbolWidth: number) {
 }
 
 export async function renderOgImage(): Promise<Uint8Array<ArrayBuffer>> {
-  const [symbol, medium, semibold] = await Promise.all([
-    fromRoot('src/assets/brand/connectory-symbol.png'),
+  const [icon, medium, semibold] = await Promise.all([
+    fromRoot('src/assets/brand/connectory-icon.png'),
     fromRoot('node_modules/@fontsource/outfit/files/outfit-latin-500-normal.woff'),
     fromRoot('node_modules/@fontsource/outfit/files/outfit-latin-600-normal.woff'),
   ]);
-  const { width = 0, height = 0 } = await sharp(symbol).metadata();
-  const symbolWidth = Math.round((SYMBOL_HEIGHT * width) / height);
-  const symbolDataUrl = `data:image/png;base64,${symbol.toString('base64')}`;
+  const { width = 0, height = 0 } = await sharp(icon).metadata();
+  const iconWidth = Math.round((ICON_HEIGHT * width) / height);
+  const iconDataUrl = `data:image/png;base64,${icon.toString('base64')}`;
 
-  const svg = await satori(layout(symbolDataUrl, symbolWidth) as Parameters<typeof satori>[0], {
+  const svg = await satori(layout(iconDataUrl, iconWidth) as Parameters<typeof satori>[0], {
     width: OG_IMAGE_WIDTH,
     height: OG_IMAGE_HEIGHT,
     fonts: [
